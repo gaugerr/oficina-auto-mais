@@ -387,3 +387,9 @@ html:has(dialog[open]) { overflow: hidden; }
     80%  { transform: translate(5%, 4%); }
   }
 }
+
+/* Celular: a barra fixa já traz WhatsApp e Ligar, então os botões repetidos nas seções saem */
+@media (max-width: 59.9375rem) {
+  .hero .acoes, .servicos__intro > .btn, .video__texto > .btn, .responsavel .acoes, .visite .acoes { display: none; }
+  .servicos__intro p, .video__texto p { margin-bottom: 0; }
+}
