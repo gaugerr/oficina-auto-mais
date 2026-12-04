@@ -1,0 +1,27 @@
+// Checagem estática do site: arquivos referenciados existem e as regras do projeto valem.
+// Uso: node tests/check.mjs
+import { readFileSync, existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import assert from 'node:assert/strict';
+
+const raiz = join(dirname(new URL(import.meta.url).pathname), '..', 'site');
+const html = readFileSync(join(raiz, 'index.html'), 'utf8');
+
+const refs = [...html.matchAll(/\b(?:src|href|srcset|poster)="([^"]+)"/g)]
+  .flatMap(([, v]) => v.split(',').map((s) => s.trim().split(/\s+/)[0]))
+  .filter((r) => r && !/^(https?:|tel:|#|mailto:)/.test(r));
+for (const r of refs) assert.ok(existsSync(join(raiz, r)), `arquivo ausente: ${r}`);
+
+const css = readFileSync(join(raiz, 'styles/main.css'), 'utf8');
+for (const r of [...css.matchAll(/url\("([^"]+)"\)/g)].map((m) => m[1])) assert.ok(existsSync(join(raiz, 'styles', r)), `arquivo ausente no CSS: ${r}`);
+
+assert.doesNotMatch(html, /<script(?![^>]*(src=|type="application\/ld\+json"))/, 'script inline');
+assert.doesNotMatch(html, /\sstyle=|\son[a-z]+=/, 'style ou evento inline');
+assert.doesNotMatch(html, /<img(?![^>]*\swidth=)[^>]*>/, 'img sem width/height');
+assert.doesNotMatch(html, /<img(?![^>]*\salt=)[^>]*>/, 'img sem alt');
+for (const [tag] of html.matchAll(/<a [^>]*target="_blank"[^>]*>/g)) assert.match(tag, /rel="noopener/, 'target=_blank sem rel');
+
+const externos = new Set([...html.matchAll(/https?:\/\/([^/"';\s]+)/g)].map((m) => m[1]));
+for (const h of externos) assert.ok(['wa.me', 'www.google.com', 'www.instagram.com', 'schema.org'].includes(h), `host externo inesperado: ${h}`);
+
+console.log(`ok: ${refs.length} referências locais, hosts externos: ${[...externos].join(', ')}`);
