@@ -261,10 +261,11 @@ h2 { font-size: clamp(1.85rem, 7vw, 3.25rem); }
   .hero__foto img { height: 100%; aspect-ratio: auto; object-position: 60% 45%; }
   .hero__painel {
     width: min(37rem, 100% - 2.5rem); margin: 0 0 0 max(1.25rem, calc((100vw - var(--largura)) / 2));
-    padding: 5rem 2.5rem 2.25rem; border: 0;
+    padding: 2.5rem 2.5rem 2.25rem; border: 0;
     clip-path: polygon(-50% -50%, 150% -50%, 150% calc(100% - 2.25rem), 100% calc(100% - 2.25rem), calc(100% - 2.25rem) 100%, -50% 100%);
   }
-  .hero__logo { left: 2.25rem; width: 7rem; height: 7rem; }
+  /* no desktop o painel encosta no cabeçalho; a logo fica no fluxo, não metade para fora */
+  .hero__logo { position: static; transform: none; display: block; width: 6rem; height: 6rem; margin-bottom: 1.5rem; }
   .hero__painel::before { left: 0; right: 0; }
 
   .servicos__grade { grid-template-columns: 4fr 8fr; gap: 4rem; align-items: start; }
@@ -352,7 +353,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .hero__fim { animation-delay: .24s; }
   @keyframes entra { from { opacity: 0; transform: translateY(14px); } }
   .hero__logo { animation: selo .6s .1s cubic-bezier(.2, .7, .2, 1) backwards; }
-  @keyframes selo { from { opacity: 0; transform: translateY(-50%) scale(.85); } }
+  @keyframes selo { from { opacity: 0; transform: scale(.85); } }
 
   /* Divisores se desenham e as linhas dos serviços crescem ao rolar */
   .js .divisor { transform: scaleX(0); transform-origin: left; transition: transform 1s cubic-bezier(.7, 0, .2, 1); }
