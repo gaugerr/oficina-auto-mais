@@ -63,6 +63,7 @@
         <summary>Menu</summary>
         <nav aria-label="Principal no celular">
           <a href="#servicos">Serviços</a>
+          <a href="#atendimento">Atendimento</a>
           <a href="#oficina">A oficina</a>
           <a href="#visite">Visite</a>
           <a href="privacidade.html">Privacidade</a>
@@ -70,6 +71,7 @@
       </details>
       <nav class="menu" aria-label="Principal">
         <a href="#servicos">Serviços</a>
+        <a href="#atendimento">Atendimento</a>
         <a href="#oficina">A oficina</a>
         <a href="#visite">Visite</a>
       </nav>
@@ -148,6 +150,56 @@
             <p>Manutenção de automóveis, revisões e reparos em geral.</p>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <div class="divisor" data-rev aria-hidden="true"></div>
+    <section class="sec atendimento" id="atendimento" aria-labelledby="t-atendimento">
+      <div class="container atendimento__grade">
+        <div class="atendimento__intro">
+          <h2 id="t-atendimento">Solicitar atendimento</h2>
+          <p>Preencha o básico e a mensagem abre pronta no WhatsApp da oficina. A oficina responde por lá.</p>
+          <p class="form__sem-js">Para pedir atendimento, chame a oficina no WhatsApp.</p>
+          <a class="btn btn--vermelho form__sem-js" href="https://wa.me/555492414346?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Mec%C3%A2nica%20Auto%20Mais." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        </div>
+        <form class="form" data-wa="https://wa.me/555492414346">
+          <div class="form__duplo">
+            <div class="campo">
+              <label for="f-nome">Nome</label>
+              <input id="f-nome" name="nome" type="text" autocomplete="name" required maxlength="60">
+            </div>
+            <div class="campo">
+              <label for="f-carro">Carro (marca, modelo e ano)</label>
+              <input id="f-carro" name="carro" type="text" placeholder="Ex.: VW Gol 2015" required maxlength="60">
+            </div>
+          </div>
+          <fieldset class="campo">
+            <legend>O que você precisa</legend>
+            <div class="opcoes">
+              <label class="chip"><input type="radio" name="tipo" value="Revisão" required><span>Revisão</span></label>
+              <label class="chip"><input type="radio" name="tipo" value="Problema" required><span>Problema</span></label>
+              <label class="chip"><input type="radio" name="tipo" value="Orçamento" required><span>Orçamento</span></label>
+            </div>
+          </fieldset>
+          <div class="campo">
+            <label for="f-desc">Descreva o problema ou o que precisa</label>
+            <textarea id="f-desc" name="descricao" rows="4" required maxlength="600" placeholder="Ex.: barulho ao frear desde a semana passada"></textarea>
+          </div>
+          <div class="campo">
+            <label for="f-quando">Dia e período de preferência <span>(opcional)</span></label>
+            <input id="f-quando" name="quando" type="text" placeholder="Ex.: terça de manhã" maxlength="60">
+          </div>
+          <fieldset class="campo">
+            <legend>Urgência <span>(opcional)</span></legend>
+            <div class="opcoes">
+              <label class="chip"><input type="radio" name="urgencia" value="Sem pressa"><span>Sem pressa</span></label>
+              <label class="chip"><input type="radio" name="urgencia" value="Quanto antes"><span>Quanto antes</span></label>
+              <label class="chip"><input type="radio" name="urgencia" value="Urgente"><span>Urgente</span></label>
+            </div>
+          </fieldset>
+          <button class="btn btn--vermelho form__enviar" type="submit">Enviar pelo WhatsApp</button>
+          <p class="form__nota">Você confere a mensagem no WhatsApp antes de enviar. Os dados não ficam salvos no site. Fotos e vídeos você pode mandar por lá.</p>
+        </form>
       </div>
     </section>
 
@@ -291,6 +343,7 @@
         <h2>Navegação</h2>
         <ul>
           <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#atendimento">Solicitar atendimento</a></li>
           <li><a href="#oficina">A oficina</a></li>
           <li><a href="#visite">Horário e localização</a></li>
           <li><a href="privacidade.html">Política de privacidade</a></li>

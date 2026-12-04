@@ -393,3 +393,41 @@ html:has(dialog[open]) { overflow: hidden; }
   .hero .acoes, .servicos__intro > .btn, .video__texto > .btn, .responsavel .acoes, .visite .acoes { display: none; }
   .servicos__intro p, .video__texto p { margin-bottom: 0; }
 }
+
+/* Formulário de atendimento: monta a mensagem e abre o WhatsApp */
+.atendimento { background: var(--carvao); }
+.atendimento__grade { display: grid; gap: 2rem; }
+.atendimento__intro p { margin-top: 1rem; max-width: 26rem; color: var(--suave); }
+.atendimento__intro .btn { margin-top: 1.5rem; }
+.form { display: none; }
+.js .form { display: grid; gap: 1.25rem; padding: 1.25rem; background: var(--preto); border: 1px solid var(--linha); }
+.js .form__sem-js { display: none; }
+.form__duplo { display: grid; gap: 1.25rem; }
+.campo { margin: 0; padding: 0; border: 0; min-width: 0; }
+.campo label, .campo legend { display: block; padding: 0; margin-bottom: .5rem; font-weight: 700; font-size: .9375rem; color: #fff; }
+.campo span { font-weight: 400; color: var(--suave); }
+.campo input[type="text"], .campo textarea {
+  display: block; width: 100%; min-height: 3rem; padding: .7rem .9rem; border: 1px solid #55555b; border-radius: var(--raio);
+  background: var(--preto); color: #fff; font: inherit; font-size: 1rem;
+}
+.campo textarea { min-height: 7rem; resize: vertical; }
+.campo ::placeholder { color: #8d8a84; opacity: 1; }
+.opcoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.chip { position: relative; }
+.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chip span {
+  display: flex; align-items: center; justify-content: center; min-height: 3rem; padding: .4rem .5rem; text-align: center;
+  border: 2px solid #55555b; border-radius: var(--raio); font-weight: 600; font-size: .9375rem; line-height: 1.15; color: #fff;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.chip input:checked + span { background: var(--vermelho); border-color: var(--vermelho); }
+.chip input:focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
+@media (hover: hover) { .chip input:not(:checked):hover + span { border-color: #fff; } }
+.form__enviar { width: 100%; }
+.form__nota { font-size: .875rem; color: var(--suave); }
+@media (min-width: 60rem) {
+  .atendimento__grade { grid-template-columns: 4fr 8fr; gap: 4rem; align-items: start; }
+  .js .form { padding: 2rem; }
+  .form__duplo { grid-template-columns: 1fr 1fr; }
+  .form__enviar { width: auto; justify-self: start; }
+}

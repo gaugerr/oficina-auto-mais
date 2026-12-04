@@ -26,6 +26,10 @@ npx wrangler@latest pages deploy site --project-name oficina-auto-mais --branch 
 
 Só roda depois de `wrangler login`. O `site/_headers` aplica a CSP e o cache. Domínio próprio ainda não configurado.
 
+## Formulário de atendimento
+
+A seção "Solicitar atendimento" (`#atendimento`) é um formulário que só monta a mensagem e abre o WhatsApp da oficina (`wa.me`) com o texto pronto. Nada é enviado nem guardado pelo site. Campos: nome, carro, tipo (revisão, problema ou orçamento), descrição, dia preferido e urgência (os dois últimos opcionais). A lógica está no fim de `site/js/main.js`. Sem JavaScript, a seção mostra só um botão de WhatsApp. Como coleta dados pessoais, a política de privacidade precisa ser preenchida antes do lançamento.
+
 ## Indexação (MVP fora do Google)
 
 O site está bloqueado para buscadores de propósito, em três camadas: `<meta name="robots" content="noindex, nofollow">` em cada página, o cabeçalho `X-Robots-Tag` no `site/_headers` e nenhum sitemap. O `robots.txt` **não** bloqueia nada, porque um `Disallow` impediria os buscadores de ler o `noindex`. O `tests/check.mjs` falha se alguma dessas peças sumir.

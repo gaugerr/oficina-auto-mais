@@ -32,7 +32,7 @@ for (const pagina of ['index.html', 'privacidade.html']) {
   assert.match(html, /<meta name="robots" content="noindex, nofollow">/, `${pagina}: falta noindex`);
 
   // Contatos: todo link aponta para o número certo, e o número exibido bate com o destino
-  for (const [, n] of html.matchAll(/href="https:\/\/wa\.me\/(\d+)/g)) assert.ok([WHATSAPP, CREDITO].includes(n), `${pagina}: wa.me com número inesperado: ${n}`);
+  for (const [, n] of html.matchAll(/(?:href|data-wa)="https:\/\/wa\.me\/(\d+)/g)) assert.ok([WHATSAPP, CREDITO].includes(n), `${pagina}: wa.me com número inesperado: ${n}`);
   for (const [, n] of html.matchAll(/href="tel:([^"]+)"/g)) assert.equal(n, TELEFONE, `${pagina}: tel: inesperado`);
   for (const [n] of html.matchAll(/\(54\) [\d-]{9}/g)) assert.ok(['(54) 9241-4346', '(54) 3194-7503'].includes(n), `${pagina}: número exibido inesperado: ${n}`);
 

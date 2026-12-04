@@ -99,3 +99,26 @@ if (video) {
     e.currentTarget.hidden = true;
   });
 }
+
+// Formulário: monta a mensagem e abre o WhatsApp da oficina. Nada é salvo nem enviado para o site.
+const formulario = document.querySelector('[data-wa]');
+formulario?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const dados = new FormData(formulario);
+  const campo = (nome) => String(dados.get(nome) ?? '').trim();
+  const linhas = [
+    'Olá! Vim pelo site da Mecânica Auto Mais.',
+    '',
+    `Nome: ${campo('nome')}`,
+    `Carro: ${campo('carro')}`,
+    `Preciso de: ${campo('tipo')}`,
+    `Descrição: ${campo('descricao')}`,
+  ];
+  if (campo('quando')) linhas.push(`Preferência: ${campo('quando')}`);
+  if (campo('urgencia')) linhas.push(`Urgência: ${campo('urgencia')}`);
+  const link = document.createElement('a');
+  link.href = `${formulario.dataset.wa}?text=${encodeURIComponent(linhas.join('\n'))}`;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.click();
+});
