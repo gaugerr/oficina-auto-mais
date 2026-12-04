@@ -82,3 +82,20 @@ if (figuras.length && typeof HTMLDialogElement === 'function') {
     caixa.showModal();
   }));
 }
+
+// Menu do celular: fecha ao escolher um link ou apertar Esc.
+const menu = document.querySelector('.menu-movel');
+menu?.addEventListener('click', (e) => { if (e.target.closest('a')) menu.open = false; });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu) menu.open = false; });
+
+// Vídeo: o botão grande sobre a capa dá o play; o arquivo só baixa nesse momento.
+const quadro = document.querySelector('.video__quadro');
+const video = quadro?.querySelector('video');
+if (video) {
+  video.controls = false; // sem JS os controles nativos continuam disponíveis
+  quadro.querySelector('.video__play').addEventListener('click', (e) => {
+    video.controls = true;
+    video.play();
+    e.currentTarget.hidden = true;
+  });
+}

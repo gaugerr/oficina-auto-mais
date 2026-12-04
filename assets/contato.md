@@ -1,6 +1,6 @@
 # Contato
 
-- WhatsApp: +55 54 9241-4346 (número sem o 9 extra, confirmado)
+- WhatsApp: +55 54 9241-4346 (número sem o 9 extra, confirmado pela oficina)
 - Link: https://wa.me/555492414346
 - Telefone: (54) 3194-7503
 - Endereço: R. Henrique Córdova, 53 - Fátima, Erechim - RS, 99709-228

@@ -1,0 +1,4 @@
+# MVP: rastreadores podem ler a página, mas o noindex (meta e X-Robots-Tag) impede a indexação.
+# Não bloquear aqui: um Disallow impediria a leitura do noindex.
+User-agent: *
+Allow: /
