@@ -18,7 +18,7 @@ node tests/check.mjs   # arquivos referenciados existem, sem script/estilo inlin
 
 ## Estrutura
 
-- `site/`: o site (`index.html`, `styles/`, `js/`, `fonts/`, `media/`, `_headers`).
+- `site/`: o site (`index.html`, `privacidade.html`, `styles/`, `js/`, `fonts/`, `media/`, `_headers`).
 - `assets/`: material original da oficina (fotos, vídeo, logo, textos). O site usa cópias otimizadas em `site/media/`.
 - `tests/`: checagem estática.
 
@@ -41,4 +41,6 @@ A fonte é a Archivo (licença OFL, em `site/fonts/`).
 - **Logo:** o arquivo tem 150×150 px. Pedir a versão original ou em SVG.
 - **Fotos de serviço em andamento:** não há. Ajudariam muito na galeria.
 - **Avaliações do Google:** não incluídas. Entram só com permissão do dono.
+- **Política de privacidade:** `site/privacidade.html` está vazia e com `noindex`. Preencher o texto e remover o `noindex` antes de publicar.
+- **Rodapé:** não tem CNPJ nem razão social, por falta de dados. Incluir se a oficina quiser.
 - **Domínio e publicação:** fora do escopo. Fazer só com autorização.
